@@ -16,8 +16,8 @@ export function getVatPrice(price, vat) {
 
 export function calcCartItem(item, vat) {
     let price = item.netPrice * item.quantity;
-    price = getDiscountedPrice(price, item.discount);
-    price = getVatPrice (price, vat);
+    const totalNetPrice = getDiscountedPrice(price, item.discount);
+    const totalPrice = getVatPrice (totalNetPrice, vat);
 
     return {
         // name: item.name,
@@ -27,7 +27,9 @@ export function calcCartItem(item, vat) {
         // quantity: item.quantity,
         ...item,
         totalWeight: item.weight * item.quantity,
-        totalPrice: price
+        totalPrice,
+        totalNetPrice,
+        discountAmount: price * item.discount/100
     }
 }
 
